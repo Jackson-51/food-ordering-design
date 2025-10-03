@@ -38,10 +38,14 @@ nav span{
   display: flex;
   align-items: center;
   gap: 20px;
+  @media (min-width: 768px) {
+    gap: 40px;
+  }
 }
 nav span a{
   text-decoration: none;
   color: #000000e0;
+  font-size: 13px;
 }
 .food{
   width: 400px;
@@ -52,8 +56,12 @@ nav span a{
   display: flex;
   justify-content: center;
   align-items: center;
-  bottom: -15em;
+  bottom: -20em;
   transition: all 0.7s ease-in;
+  @media (min-width: 768px) {
+    width: 500px;
+    height: 500px;
+  }
 }
 div.blob{
   position: absolute;
@@ -69,6 +77,13 @@ div.blob{
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  @media (min-width: 768px) {
+    width: 50em;
+    height: 50em;
+    top: -20em;
+    left: 77%;
+    border-radius: 30% 70% 65% 35% / 46% 64% 36% 54%  ;
+  }
 }
 
 div.blob > img{
@@ -94,6 +109,11 @@ div.blob > img{
   justify-content: space-between;
   align-items: center;
   padding-inline: 30px;
+  @media (min-width: 768px) {
+    top: 80%;
+    width: 45%;
+    right: 20px;
+  }  
 }
 
 .control span{
@@ -116,6 +136,14 @@ div.blob > img{
   grid-gap:30px;
   padding: 30px;
   text-align: center;
+  @media (min-width: 768px) {
+    bottom: 0;
+    width:50%;
+    align-items: flex-start;
+    text-align: left;
+    bottom: 50%;
+    transform: translateY(50%);
+  }  
 }
 
 .description h1{
@@ -124,6 +152,9 @@ div.blob > img{
 }
 .description small{
   color: #585858;
+  @media (min-width: 768px) {
+    width: 70%;
+  }
 }
 .description button{
   padding:10px 20px;

@@ -1,4 +1,4 @@
-const radius = window.innerWidth < 768 ? 200 : 220; 
+const radius = window.innerWidth < 768 ? 200 : 250; 
 const images = document.querySelectorAll(".food span");
 const leftArrow = document.querySelector(".control .left");
 const rightArrow = document.querySelector(".control .right");
