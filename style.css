@@ -8,71 +8,74 @@
 }
 
 body{
-  width: 100vw;
+  width: 100%;
   height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
   position: relative;
-  @media (max-width: 768px) {
-    overflow-x: hidden;
-    overflow-y: scroll;
-    height: 120vh;
-  }
+  display: flex;
+  flex-direction: column;
 }
+
 nav{
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 2em;
-  @media (max-width: 768px) {
-    align-items: center; 
-    width: 100%;
-    padding: 1em;
-  }  
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 20px;
 }
-nav *{
+nav > *{
   cursor: pointer;
+}
+nav img:nth-child(1){
+  width: 50px;
+  height: 50px;
+  filter: brightness(50%);
 }
 nav span{
   display: flex;
   align-items: center;
-  grid-gap:4em;
-  @media (max-width: 768px) {
-    grid-gap:30px;
-  }
+  gap: 20px;
 }
 nav span a{
   text-decoration: none;
-  font-size: 13px;
-  color: #000000d5;
+  color: #000000e0;
 }
-
-nav img:nth-child(1){
-  width: 50px;
-  height: 50px;
-}
-nav img:nth-child(2){
-  width: 20px;
-  height: 20px;
-}
-
 .food{
-  width: 440px;
-  height:440px;
+  width: 400px;
+  height:400px;
   position: relative;
   border:1px dashed gray;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
-  bottom: -10em;
+  bottom: -15em;
   transition: all 0.7s ease-in;
-  @media (max-width: 768px) {
-    width: 400px;
-    height: 400px;
-  }  
+}
+div.blob{
+  position: absolute;
+  width: 40em;
+  height: 40em;
+  border-radius: 30% 70% 48% 52% / 44% 42% 58% 56% ;
+  background-color: #fbdfa2;
+  top: -11em;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
+div.blob > img{
+  position: absolute;
+  bottom: -9em;
+  transform: scale(0.4);
+}
 .food span{
   position:absolute;
   overflow: hidden;
@@ -82,117 +85,50 @@ nav img:nth-child(2){
   height: 100px;
   object-fit: contain;
 }
-div.blob{
-  width: 60em;
-  height: 60em;
-  background-color: #fdbfa2;
-  position:relative;
-  transform: translate(50%, -65%);
-  border-radius: 36% 64% 53% 47% / 64% 72% 28% 36% ;
-  z-index: -1;
-  overflow: hidden;
+.control{
+  width: 100%;
+  position: absolute;
+  top: 55%;
+  transform: translateY(-50%);
   display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  @media (max-width: 768px) {
-    transform: translate(-51%,-50%);
-    left: 50%;
-    width: 100%;
-    height: 100%;
-    border-radius: 30% 70% 50% 50% / 49% 40% 60% 51% ;
-  }
-} 
-div.blob > img{
-  position:absolute;
-  bottom: -10em;
-  transform: scale(0.3);
-  transition: all 1s ease-in;
-  @media (max-width: 768px) {
-    bottom: -10em;
-  }    
-}
-div.control{
-  width: 40%;
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  position:absolute;
-  right: 7em;
-  bottom: 20%;
-  @media (max-width: 768px) {
-    left: 50%;
-    transform: translateX(-50%);
-    top: 18%;
-    width: 90%;
-  }    
+  align-items: center;
+  padding-inline: 30px;
 }
-div.control span{
+
+.control span{
+  width: 50px;
+  height: 50px;
   display: flex;
   justify-content: center;
-  align-items:center;
+  align-items: center;
+  background-color: #cececeaf;
   border-radius: 50px;
-  background-color: #8f8f8f5e;
-  width: 2em;
-  height: 2em;
-  transition: all 0.7s ease-in;
 }
-div.control span:active{
-  transform: scale(0.7);
-}
+
 .description{
-  width: 50%;
+  position: absolute;
+  bottom: 0;
+  width:100%;
   display: flex;
   flex-direction: column;
-  grid-gap: 20px;
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  @media (max-width:768px) {
-    bottom: 0;
-    left: 50%;
-    transform: translate(-50%, 0);
-    text-align: center;
-    align-items: center;
-    align-self: flex-end;
-    width: 100%;
-    padding: 20px;
-  }  
+  align-items: center;
+  grid-gap:30px;
+  padding: 30px;
+  text-align: center;
 }
-.description *{
-  transition: all 0.5 linear;
-}
+
 .description h1{
   color: #783719;
+  font-size: 2em;
 }
 .description small{
-  width: 50%;
-  font-size: 13px;
-  @media (max-width: 768px) {
-    width: 70%;
-  }  
+  color: #585858;
 }
 .description button{
-  border: none;
-  padding: 10px;
+  padding:10px 20px;
   border-radius: 50px;
   background-color: #783719;
-  width: 25%;
-  justify-self: center;
-  @media (max-width: 768px) {
-    width: 50%;
-  }  
-}
-.description.slide *{
-  animation: slide 0.5s linear calc(var(--delay) * 0.25);
-}
-@keyframes slide {
-  from{
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to{
-    opacity: 1;
-    transform: translateX(0);
-  }
+  border: none;
+  color: white;
 }

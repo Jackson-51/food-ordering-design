@@ -1,4 +1,4 @@
-const radius = window.innerWidth > 768 ? 220 : 200; 
+const radius = window.innerWidth < 768 ? 200 : 220; 
 const images = document.querySelectorAll(".food span");
 const leftArrow = document.querySelector(".control .left");
 const rightArrow = document.querySelector(".control .right");
@@ -92,9 +92,6 @@ const handleFoodContent = (i) => {
   price.textContent = foodList[i].price;
   foodName.textContent = foodList[i].name;
   ingredient.textContent = foodList[i].description;
-  animate.classList.remove("slide");
-  void animate.offsetWidth;
-  animate.classList.add("slide");
 }
 
 updateCenterImage();
